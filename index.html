@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>玩家验证系统 - GitHub版</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-user-check"></i> 玩家验证系统</h1>
+            <p class="subtitle">GitHub Pages 版本 - 无需服务器</p>
+        </header>
+
+        <div class="content">
+            <div class="card">
+                <h2><i class="fas fa-user-plus"></i> 提交验证请求</h2>
+                <form id="verificationForm">
+                    <div class="form-group">
+                        <label for="playerName">
+                            <i class="fas fa-user"></i> 玩家名称
+                        </label>
+                        <input 
+                            type="text" 
+                            id="playerName" 
+                            placeholder="请输入您的玩家名" 
+                            required
+                            maxlength="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="playerEmail">
+                            <i class="fas fa-envelope"></i> 电子邮箱
+                        </label>
+                        <input 
+                            type="email" 
+                            id="playerEmail" 
+                            placeholder="请输入有效的邮箱地址" 
+                            required>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i> 提交验证
+                    </button>
+                </form>
+
+                <div class="result-message success" id="successMessage">
+                    <h3><i class="fas fa-check-circle"></i> 验证请求已提交！</h3>
+                    <p>您的验证请求已成功记录，我们将在24小时内处理。</p>
+                    <p>验证ID: <strong id="verificationIdDisplay"></strong></p>
+                    <div class="timer">
+                        预计完成时间: <span id="countdown">24:00:00</span>
+                    </div>
+                </div>
+
+                <div class="result-message error" id="errorMessage">
+                    <h3><i class="fas fa-exclamation-circle"></i> 错误</h3>
+                    <p id="errorText"></p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-list-check"></i> 最新验证请求</h2>
+                <div id="verificationsList">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>暂无验证请求</p>
+                    </div>
+                </div>
+                <button class="refresh-btn" id="refreshListBtn">
+                    <i class="fas fa-sync-alt"></i> 刷新列表
+                </button>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p><i class="fas fa-code-branch"></i> GitHub Pages 版本 | 基于浏览器存储</p>
+            <p>
+                <a href="admin.html" class="admin-link">
+                    <i class="fas fa-user-cog"></i> 管理员入口
+                </a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

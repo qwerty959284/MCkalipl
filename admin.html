@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员面板 - 玩家验证系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-container" id="loginContainer">
+            <div class="login-box">
+                <h1><i class="fas fa-user-shield"></i> 管理员登录</h1>
+                <p>请输入管理员密码访问管理面板</p>
+                
+                <div class="form-group">
+                    <label for="adminPassword">
+                        <i class="fas fa-key"></i> 管理员密码
+                    </label>
+                    <input 
+                        type="password" 
+                        id="adminPassword" 
+                        placeholder="请输入密码"
+                        autocomplete="off">
+                </div>
+                
+                <button class="submit-btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> 登录
+                </button>
+                
+                <div class="result-message error" id="loginError">
+                    <i class="fas fa-exclamation-circle"></i> <span id="errorText"></span>
+                </div>
+                
+                <p class="back-link">
+                    <a href="index.html"><i class="fas fa-arrow-left"></i> 返回用户界面</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="admin-container" id="adminContainer" style="display: none;">
+            <header class="admin-header">
+                <div>
+                    <h1><i class="fas fa-user-cog"></i> 管理员面板</h1>
+                    <p class="subtitle">玩家验证系统管理</p>
+                </div>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> 退出登录
+                </button>
+            </header>
+
+            <div class="stats-grid" id="statsGrid">
+                <!-- 统计数据动态生成 -->
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-list-check"></i> 验证请求管理</h2>
+                    <div class="action-buttons">
+                        <button class="action-btn" id="exportBtn">
+                            <i class="fas fa-download"></i> 导出数据
+                        </button>
+                        <button class="action-btn" id="refreshBtn">
+                            <i class="fas fa-sync-alt"></i> 刷新
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="搜索玩家名或邮箱..."
+                        class="search-input">
+                    <select id="statusFilter" class="status-select">
+                        <option value="all">全部状态</option>
+                        <option value="pending">待处理</option>
+                        <option value="processing">处理中</option>
+                        <option value="completed">已完成</option>
+                        <option value="rejected">已拒绝</option>
+                    </select>
+                </div>
+
+                <div class="verifications-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAll"></th>
+                                <th>验证ID</th>
+                                <th>玩家名</th>
+                                <th>邮箱</th>
+                                <th>状态</th>
+                                <th>提交时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="verificationsTable">
+                            <!-- 动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="batch-actions" id="batchActions" style="display: none;">
+                    <button class="batch-btn complete" id="batchCompleteBtn">
+                        <i class="fas fa-check"></i> 批量标记完成
+                    </button>
+                    <button class="batch-btn reject" id="batchRejectBtn">
+                        <i class="fas fa-times"></i> 批量拒绝
+                    </button>
+                    <button class="batch-btn delete" id="batchDeleteBtn">
+                        <i class="fas fa-trash"></i> 批量删除
+                    </button>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <p><i class="fas fa-database"></i> 数据存储在浏览器本地 | 共 <span id="totalCount">0</span> 条记录</p>
+                <p><a href="index.html"><i class="fas fa-external-link-alt"></i> 查看用户界面</a></p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- 模态框 -->
+    <div class="modal" id="statusModal">
+        <div class="modal-content">
+            <h3><i class="fas fa-edit"></i> 更新状态</h3>
+            <p id="modalText"></p>
+            <div class="modal-actions">
+                <button class="modal-btn cancel" id="cancelModal">取消</button>
+                <button class="modal-btn confirm" id="confirmModal">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
